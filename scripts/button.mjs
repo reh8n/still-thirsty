@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import opentype from "opentype.js";
 
 const INK = "#141826";
-const BLUE = "#1f628a";
 const CREAM = "#fff6df";
 const SUN = "#ffc91f";
 
@@ -46,9 +45,9 @@ export function spiral(radius, turns = 2.4, steps = 26) {
 export function sunSvg() {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">` +
-    `<path d="${rays(46, 97)}" fill="${SUN}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
-    `<circle r="42" fill="${SUN}" stroke="${INK}" stroke-width="8"/>` +
-    `<path d="${spiral(35)}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`
+    `<path d="${rays(46, 97)}" fill="${SUN}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>` +
+    `<circle r="42" fill="${SUN}" stroke="${INK}" stroke-width="5"/>` +
+    `<path d="${spiral(35)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></svg>`
   );
 }
 
@@ -77,28 +76,24 @@ export function compact(commands) {
 }
 
 export function buttonSvg({ badgeText, actionText }) {
-  const file = new URL("../node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff", import.meta.url);
+  const file = new URL("../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-600-normal.woff", import.meta.url);
   const buf = readFileSync(file);
   const font = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
   // Outlined text looks the same on every site, whatever fonts it has.
   const size = 15;
-  const draw = (text, x) => font.getPath(text, x, 32.8, size).commands;
-  const textW = font.getAdvanceWidth(badgeText, size);
-  const actW = font.getAdvanceWidth(actionText, size);
-  const split = Math.round(56 + textW + 13);
-  const width = Math.round(split + actW + 30);
+  const draw = (text, x) => font.getPath(text, x, 27.2, size).commands;
+  const split = Math.round(46 + font.getAdvanceWidth(badgeText, size) + 13);
+  const width = Math.round(split + font.getAdvanceWidth(actionText, size) + 30);
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="56" viewBox="0 0 ${width} 56">` +
-    `<rect x="2" y="2" width="${width - 4}" height="52" rx="13" fill="${CREAM}"/>` +
-    `<path d="M${split} 2H${width - 15}a13 13 0 0 1 13 13V41a13 13 0 0 1-13 13H${split}Z" fill="${SUN}"/>` +
-    `<path d="M48 2H15A13 13 0 0 0 2 15V41A13 13 0 0 0 15 54H48Z" fill="${BLUE}"/>` +
-    `<g transform="translate(25 28)"><path d="${rays(9.5, 21, 12)}" fill="${SUN}"/>` +
-    `<circle r="8.6" fill="${SUN}" stroke="${INK}" stroke-width="2"/>` +
-    `<path d="${spiral(7, 2, 18)}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></g>` +
-    `<path transform="scale(.1)" d="${compact(draw(badgeText, 58))}${compact(draw(actionText, split + 14))}" fill="${INK}"/>` +
-    `<path d="M48 2V54M${split} 2V54" stroke="${INK}" stroke-width="2.5"/>` +
-    `<rect x="2" y="2" width="${width - 4}" height="52" rx="13" fill="none" stroke="${INK}" stroke-width="3"/></svg>`;
-  return { svg, width, height: 56 };
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="44" viewBox="0 0 ${width} 44">` +
+    `<rect x="1" y="1" width="${width - 2}" height="42" rx="10" fill="${CREAM}"/>` +
+    `<path d="M${split} 1H${width - 11}a10 10 0 0 1 10 10V33a10 10 0 0 1-10 10H${split}Z" fill="${SUN}"/>` +
+    `<g transform="translate(24 22)"><path d="${rays(7.5, 16, 12)}" fill="#f0b400"/>` +
+    `<circle r="6.8" fill="${SUN}" stroke="${INK}" stroke-width="1.5"/>` +
+    `<path d="${spiral(5.4, 2, 18)}" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/></g>` +
+    `<path transform="scale(.1)" d="${compact(draw(badgeText, 46))}${compact(draw(actionText, split + 14))}" fill="${INK}"/>` +
+    `<rect x=".75" y=".75" width="${width - 1.5}" height="42.5" rx="10.25" fill="none" stroke="${INK}" stroke-width="1.5"/></svg>`;
+  return { svg, width, height: 44 };
 }
 
 /** One line that is valid as plain HTML and as JSX: no style, class, script or raw markup. */

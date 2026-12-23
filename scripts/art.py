@@ -118,7 +118,7 @@ def sky(w=2000, h=1300):
     Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(OUT / "sky.webp", quality=46, method=6)
 
 
-def cutout(name, w, h, seeds, seed, outline=11):
+def cutout(name, w, h, seeds, seed, outline=7):
     mask, tone = cloud(w, h, seeds, seed)
     stops = np.array([0.1, 0.4, 0.62, 0.82, 1.0])
     cols = np.array([[92, 96, 122], [146, 146, 162], [205, 192, 176], [244, 229, 198], [255, 249, 228]])
