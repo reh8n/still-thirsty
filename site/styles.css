@@ -4,6 +4,8 @@
 
 :root {
   --ink: #141826; --blue: #1f628a; --deep: #123f5c; --paper: #f5ecd6; --cream: #fff6df; --sun: #ffc91f;
+  /* A ring of shadows: text-stroke leaves spikes on sharp letter corners. */
+  --outline: 0.075em 0.000em 0 var(--ink), 0.069em 0.029em 0 var(--ink), 0.053em 0.053em 0 var(--ink), 0.029em 0.069em 0 var(--ink), 0.000em 0.075em 0 var(--ink), -0.029em 0.069em 0 var(--ink), -0.053em 0.053em 0 var(--ink), -0.069em 0.029em 0 var(--ink), -0.075em 0.000em 0 var(--ink), -0.069em -0.029em 0 var(--ink), -0.053em -0.053em 0 var(--ink), -0.029em -0.069em 0 var(--ink), -0.000em -0.075em 0 var(--ink), 0.029em -0.069em 0 var(--ink), 0.053em -0.053em 0 var(--ink), 0.069em -0.029em 0 var(--ink);
   --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -18,14 +20,14 @@ img { max-width: 100%; }
 .hero, .end { position: relative; overflow: hidden; background: var(--blue) url("art/sky.webp") center / cover; isolation: isolate; }
 .hero { min-height: max(100svh, 46rem); padding: 1.5rem var(--gutter) 11rem; display: flex; flex-direction: column; }
 .hero > img, .end > img { position: absolute; z-index: -1; height: auto; max-width: none; pointer-events: none; }
-.hero .sun { width: clamp(13rem, 25vw, 25rem); right: 21vw; top: 13%; }
+.hero .sun { width: clamp(13rem, 25vw, 25rem); right: 18vw; top: 12%; }
 .hero .tower { width: clamp(24rem, 47vw, 52rem); right: -7vw; bottom: -14rem; }
 .hero .bank { width: clamp(34rem, 56vw, 60rem); left: 20vw; bottom: -8rem; }
-.hero .grass { width: max(46rem, 66vw); left: -2vw; bottom: -13vw; }
+.hero .grass { width: max(46rem, 66vw); left: -2vw; bottom: -9vw; }
 
 .brand { font-family: "Bowlby One", "Arial Black", sans-serif; font-size: 1.15rem; color: var(--cream); }
 .pitch { margin-block: auto; padding-top: 2.5rem; max-width: 47rem; }
-h1 { font-size: clamp(2.7rem, 6.6vw, 6rem); color: var(--cream); -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; letter-spacing: .01em; }
+h1 { font-size: clamp(2.7rem, 6.6vw, 6rem); color: var(--cream); text-shadow: var(--outline); letter-spacing: .01em; }
 .slip { margin-top: 1.75rem; max-width: 31rem; padding: 1.5rem; background: var(--cream); border: 3px solid var(--ink); border-radius: 4px; rotate: -.6deg; }
 .live { margin-block: 1.1rem; }
 .live a, .stage a { display: inline-block; line-height: 0; border-radius: 14px; }
@@ -62,7 +64,7 @@ textarea { display: block; width: 100%; resize: vertical; margin-bottom: 1rem; p
 .money dd { max-width: 40rem; }
 
 .end { min-height: 40rem; padding: 5rem var(--gutter) 18rem; background-position: 50% 0; }
-.end h2 { color: var(--cream); -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; font-size: clamp(2.2rem, 5vw, 4.25rem); max-width: 15ch; margin-bottom: 1.75rem; }
+.end h2 { color: var(--cream); text-shadow: var(--outline); font-size: clamp(2.2rem, 5vw, 4.25rem); max-width: 15ch; margin-bottom: 1.75rem; }
 .end .bank { width: max(44rem, 78vw); right: -12vw; bottom: -5rem; }
 .end .grass { width: max(46rem, 78vw); left: -3vw; bottom: -12vw; }
 .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
