@@ -22,6 +22,7 @@ Handling money, accounts, tracking, using the charity's logo.
 - The snippet is a link around an image with the SVG built in. It needs no hosting and is valid in HTML and React.
 - Three stops: the message, the water fact, the button. The sun turns and sinks between them, and the arrow at the end loops back to the start.
 - The wheel, arrow keys, swipe and arrow button all move the scene.
+- A spring in `main.js` always pulls to a whole page, and scroll speed adds to it, so the scene has momentum but never rests between pages. One gesture turns one page.
 
 ## Publishing
 `.github/workflows/pages.yml` publishes `site/` when `main` is pushed. It was added and pushed to `origin/main` outside the session that built this page. The sideways version has not been pushed.

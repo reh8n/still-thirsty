@@ -43,7 +43,7 @@ test("page has no leftover placeholders and all local files exist", () => {
 test("page is one sideways scene, not a long vertical one", () => {
   const css = readFileSync(new URL("../site/styles.css", import.meta.url), "utf8");
   assert.match(css, /html, body \{[^}]*overflow: hidden/);
-  assert.match(css, /\.track \{[^}]*overflow-x: auto/);
+  assert.match(css, /\.track \{[^}]*overflow: hidden/);
   assert.equal(html.match(/<section class="view/g).length, 3);
 });
 
