@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}}: a clean water button for your website</title>
+<meta name="description" content="Add one button to your website. Visitors who click it can donate to {{CHARITY}} on its own payment page.">
+<meta name="theme-color" content="#1f628a">
+<link rel="icon" href="art/sun.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <img class="sun" src="art/sun.svg" alt="" width="200" height="200">
+  <img class="tower" src="art/cloud-tower.webp" alt="" width="1000" height="1300">
+  <img class="bank" src="art/cloud-bank.webp" alt="" width="1500" height="620">
+  <img class="grass" src="art/grass.webp" alt="" width="1500" height="420">
+  <p class="brand">{{NAME}}</p>
+  <div class="pitch">
+    <h1>You shipped. They’re still thirsty.</h1>
+    <div class="slip">
+      <p>One in four people don’t have safe drinking water at home. Put this button on your site, and your visitors can give straight to {{CHARITY}}.</p>
+      <div class="live">{{BUTTON}}</div>
+      <button class="copy" type="button" data-copy>Copy the button</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="get" aria-labelledby="get-title">
+    <div class="get-text">
+      <h2 id="get-title">Paste it once. That’s the whole job.</h2>
+      <p>It’s one line of HTML with the picture built in. You need no account and no script, and it doesn’t track anyone. The same line works in React.</p>
+      <p>Put it in your footer, your README site or your launch page. It says you support clean water, and it gives everyone who visits a way to join you.</p>
+    </div>
+    <div class="workbench">
+      <div class="stage" data-stage="light">{{BUTTON}}</div>
+      <fieldset class="switch">
+        <legend>Preview on</legend>
+        <label><input type="radio" name="stage" value="light" checked> Light site</label>
+        <label><input type="radio" name="stage" value="dark"> Dark site</label>
+      </fieldset>
+      <label class="code-label" for="snippet">Your line of HTML</label>
+      <textarea id="snippet" readonly rows="4" spellcheck="false">{{SNIPPET}}</textarea>
+      <button class="copy" type="button" data-copy>Copy the button</button>
+    </div>
+  </section>
+
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">2.1 billion people can’t count on the water they drink.</h2>
+    <div class="facts-text">
+      <p>For them, safe water isn’t at home, isn’t there when they need it, or isn’t clean. 106 million of them drink straight from rivers, lakes and other open water.</p>
+      <p>Many of us can now build an app in an afternoon. We can spare one line of it for them.</p>
+      <p class="source">2024 figures from <a href="https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef">WHO and UNICEF</a>, published August 2025.</p>
+    </div>
+  </section>
+
+  <section class="money" aria-labelledby="money-title">
+    <h2 id="money-title">Where the money goes</h2>
+    <dl>
+      <div><dt>Who takes the payment?</dt><dd>{{CHARITY}} does, on <a href="{{DONATE_URL}}">its own donation page</a>. The money never passes through us or your site.</dd></div>
+      <div><dt>Why this charity?</dt><dd>It funds clean water projects and has <a href="https://www.charitynavigator.org/ein/223936753">four out of four stars from Charity Navigator</a>. It says private donors cover its running costs, so public donations go to water projects.</dd></div>
+      <div><dt>Are you part of it?</dt><dd>No. {{NAME}} is an independent project. {{CHARITY}} hasn’t endorsed it, and we earn nothing from it.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="end">
+  <img class="bank" src="art/cloud-bank.webp" alt="" width="1500" height="620" loading="lazy">
+  <img class="grass" src="art/grass.webp" alt="" width="1500" height="420" loading="lazy">
+  <div class="end-text">
+    <h2>One line. Someone’s glass of water.</h2>
+    <button class="copy" type="button" data-copy>Copy the button</button>
+  </div>
+</footer>
+<p class="status" role="status" aria-live="polite"></p>
+<script src="main.js" defer></script>
+</body>
+</html>
