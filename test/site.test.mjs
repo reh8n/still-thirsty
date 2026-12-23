@@ -40,6 +40,13 @@ test("page has no leftover placeholders and all local files exist", () => {
     assert.ok(existsSync(new URL(`../site/${path}`, import.meta.url)), path);
 });
 
+test("page is one sideways scene, not a long vertical one", () => {
+  const css = readFileSync(new URL("../site/styles.css", import.meta.url), "utf8");
+  assert.match(css, /html, body \{[^}]*overflow: hidden/);
+  assert.match(css, /\.track \{[^}]*overflow-x: auto/);
+  assert.equal(html.match(/<section class="view/g).length, 3);
+});
+
 test("page says it is independent of the charity", () => {
   assert.match(html, /independent project/);
 });

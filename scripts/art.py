@@ -99,11 +99,11 @@ def cloud(w, h, seeds, seed, light=(0.45, -0.75, 0.5)):
 
 def sky(w=2000, h=1300):
     rng = np.random.default_rng(4)
-    s = [(1250, 350, 220), (1370, 240, 160), (1080, 480, 180), (1480, 450, 190), (1270, 620, 240),
-         (180, 760, 200), (380, 690, 150), (20, 900, 210), (520, 860, 170),
-         (1660, 640, 160), (1820, 740, 200), (1500, 800, 170), (1980, 600, 170),
-         (690, 150, 70), (780, 175, 50), (1790, 190, 80), (1890, 225, 60),
-         (760, 1010, 260), (1200, 1040, 280), (1650, 1090, 270), (250, 1130, 260)]
+    # The middle stays open: the sun and the words live there.
+    s = [(60, 480, 200), (230, 330, 170), (330, 560, 180), (120, 760, 230), (400, 800, 170),
+         (1940, 380, 200), (1790, 250, 150), (1700, 500, 170), (1880, 660, 230), (1620, 760, 160),
+         (470, 130, 50), (535, 150, 38), (1390, 150, 55), (1320, 175, 40),
+         (250, 1090, 240), (640, 1130, 190), (1000, 1190, 200), (1370, 1140, 190), (1760, 1080, 250)]
     mask, tone = cloud(w, h, s, 11)
     edge = blur(mask.astype(np.float32), 5)
     yy = np.mgrid[0:h, 0:w][0] / h
@@ -132,14 +132,14 @@ def cutout(name, w, h, seeds, seed, outline=7):
     im.save(OUT / name, quality=80, method=6)
 
 
-def grass(w=1500, h=420):
+def grass(w=2400, h=420):
     rng = np.random.default_rng(8)
     s = 2
     im = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    top = lambda x: h * (0.20 + 0.72 * (x / w) ** 2.1)
+    top = lambda x: h * (0.12 + 0.5 * ((x - w / 2) / (w / 2)) ** 2)
     for y in np.arange(0, h, 2.2):
-        for x in rng.uniform(-10, w * 1.02, 330):
+        for x in rng.uniform(-10, w * 1.02, 520):
             yy = top(max(x, 0)) + y + rng.uniform(0, 5)
             if yy > h + 24:
                 continue
